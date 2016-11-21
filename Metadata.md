@@ -7,15 +7,14 @@ So I added metadata to warps! Tada!
 ```php 
 $api = SimpleWarpApi::getInstance($this);
 $warp = $api->getWarp("test");
-$api->setMetadata($warp, "name", 1891);
-$api->getMetadata($warp, "name"); //1891
+$warp->setMetadata("name", 1891);
+
+$warp->getMetadata("name"); //1891
 ```
 
 
 ### Persistence 
-Data can be persisted when the servers closed, but it isn't by default. Server owners will have to edit the `config.yml` to enable persistence. You can easily check if data is being persisted. 
-
-**WARNING: If storage-mode is set to 2 and saving is disabled, you will get no functionality.**
+Data can be persisted when the servers closed, but it isn't by default. You can easily check if data is being persisted. In `3.1.0` data is not persisted by default and from `3.2.0` onwards it is.
 
 ```php
 $api->isMetadataSaved(); //returns true if data is saved
